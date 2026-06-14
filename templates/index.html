@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age & Gender Predictor Dashboard</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: rgba(20, 27, 45, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --success: #10b981;
+      --accent: #f43f5e;
+      --font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.1) 0px, transparent 50%);
+      font-family: var(--font-family);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 600px;
+    }
+
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      main {
+        grid-template-columns: 400px 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .upload-section h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.02);
+      position: relative;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-area i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .upload-area p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-area span {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 1.5rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-clear {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    .btn-clear:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    .result-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .image-comparison {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .image-comparison {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .image-container {
+      text-align: center;
+    }
+
+    .image-container h4 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .img-wrapper {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4/3;
+    }
+
+    .img-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .table-container {
+      margin-top: 1rem;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    td {
+      font-size: 0.95rem;
+    }
+
+    .gender-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .gender-badge.male {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+    }
+
+    .gender-badge.female {
+      background: rgba(236, 72, 153, 0.15);
+      color: #ec4899;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .alert-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border-left: 4px solid var(--accent);
+      color: #fda4af;
+    }
+
+    .alert-info {
+      background: rgba(99, 102, 241, 0.15);
+      border-left: 4px solid var(--primary);
+      color: #c7d2fe;
+    }
+
+    .preview-filename {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--success);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Age & Gender Predictor</h1>
+    <p>Computer Vision dashboard powered by deep learning Caffe models. Upload any portrait image to estimate gender and age.</p>
+  </header>
+
+  <main>
+    <!-- Left Column: Upload -->
+    <div class="card upload-section">
+      <h3><i class="fa-solid fa-camera"></i> Analyze Portrait</h3>
+      
+      {% if error %}
+        <div class="alert alert-danger">
+          <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+        </div>
+      {% endif %}
+
+      <form action="/predict" method="POST" enctype="multipart/form-data">
+        <div class="upload-area" id="drop-zone">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <p>Drag & drop image here</p>
+          <p style="font-size: 0.8rem;">or click to browse</p>
+          <span>Supports: JPG, JPEG, PNG</span>
+          <input type="file" name="image" id="file-input" accept="image/*" required>
+        </div>
+        <div class="preview-filename" id="file-name"></div>
+        <button type="submit" class="btn">Predict age & gender</button>
+        {% if orig_img %}
+          <a href="/" class="btn btn-clear">Clear Dashboard</a>
+        {% endif %}
+      </form>
+    </div>
+
+    <!-- Right Column: Results -->
+    <div class="card result-section">
+      {% if not orig_img %}
+        <div style="text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+          <i class="fa-regular fa-image" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.5;"></i>
+          <p>Results will be displayed here once you upload and process an image.</p>
+        </div>
+      {% else %}
+        <!-- Image side-by-side -->
+        <div class="image-comparison">
+          <div class="image-container">
+            <h4>Original Image</h4>
+            <div class="img-wrapper">
+              <img src="/static/uploads/{{ orig_img }}" alt="Original Image">
+            </div>
+          </div>
+          <div class="image-container">
+            <h4>Detections</h4>
+            <div class="img-wrapper">
+              {% if annotated_img %}
+                <img src="/static/uploads/{{ annotated_img }}" alt="Annotated Image">
+              {% else %}
+                <img src="/static/uploads/{{ orig_img }}" alt="Original Image">
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        {% if results %}
+          <!-- Detections Table -->
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Face</th>
+                  <th>Gender Prediction</th>
+                  <th>Age Bracket</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for face in results %}
+                  <tr>
+                    <td><strong>#{{ face.index }}</strong></td>
+                    <td>
+                      <span class="gender-badge {% if face.gender == 'Male' %}male{% else %}female{% endif %}">
+                        <i class="fa-solid {% if face.gender == 'Male' %}fa-mars{% else %}fa-venus{% endif %}"></i>
+                        {{ face.gender }} ({{ face.gender_confidence }})
+                      </span>
+                    </td>
+                    <td>
+                      <strong>{{ face.age }}</strong> years <span style="color: var(--text-muted); font-size: 0.8rem;">({{ face.age_confidence }})</span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('file-input');
+    const fileNameDiv = document.getElementById('file-name');
+    const dropZone = document.getElementById('drop-zone');
+
+    fileInput.addEventListener('change', (e) => {
+      if(fileInput.files.length > 0) {
+        fileNameDiv.textContent = `Selected: ${fileInput.files[0].name}`;
+        fileNameDiv.style.display = 'block';
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, highlight, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight(e) {
+      dropZone.style.borderColor = 'var(--primary)';
+      dropZone.style.background = 'rgba(99, 102, 241, 0.05)';
+    }
+
+    function unhighlight(e) {
+      dropZone.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+      dropZone.style.background = 'rgba(255, 255, 255, 0.02)';
+    }
+  </script>
+</body>
+</html>
